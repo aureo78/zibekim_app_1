@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, BarChart3, Bookmark, CalendarDays, ChevronRight, Home, Lightbulb, MessageCircle, MessagesSquare, Plus, Send, Settings, ShieldQuestion } from "lucide-react";
-import { announcements, currentUser, forumTopics, ideaStages, ideaStatusLabels, initialIdeas, initialProblems, messageConversations, messagePeople, problemStages, statusLabels } from "./data.js";
+import { announcements, currentUser, forumTopics, ideaStages, ideaStatusLabels, initialIdeas, initialPolls, initialProblems, messageConversations, messagePeople, problemStages, statusLabels } from "./data.js";
 import { IdeasView, ProblemsView } from "./Trackers.jsx";
 import { Avatar, BackButton, CategoryTile, EmptyState, Field, IconTile, PageHeader, Photo, PhotoBanner, SearchField, Segmented, Sheet, StatusBadge, StatusTrack, Switch, VoteButton, VoteGoal, initials, plural } from "./ui.jsx";
 import "./App.css";
@@ -81,13 +81,7 @@ function HomeView({ problems, ideas, setIdeas, open }) {
   );
 }
 
-/* ───────────────────────── Polls ───────────────────────── */
-
-const initialPolls = [
-  { id: "spaces", question: "Ką pirmiausia pagerinti bendrose erdvėse?", ends: "Baigiasi po 3 d.", options: [{ label: "Daugiau sėdimų vietų", votes: 126 }, { label: "Daugiau žalumos", votes: 93 }, { label: "Ramios zonos", votes: 81 }], choice: null },
-  { id: "event", question: "Koks turėtų būti žiemos vakaro formatas?", ends: "Baigiasi po 6 d.", options: [{ label: "Koncertas ir šokiai", votes: 74 }, { label: "Kino vakaras", votes: 58 }, { label: "Talentų šou", votes: 49 }, { label: "Stalo žaidimų turnyras", votes: 22 }], choice: null },
-];
-
+/* Demo-only poll surface. Responses stay in React state until Supabase is connected. */
 function PollsView() {
   const [polls, setPolls] = useState(initialPolls);
   const choose = (pollId, index) => setPolls((current) => current.map((poll) => {
@@ -469,6 +463,7 @@ function App() {
   return (
     <div className="app">
       <a className="skip-link" href="#main">Pereiti prie turinio</a>
+      <div className="demo-notice" role="status"><strong>Demo režimas</strong><span>Veiksmai šiame prototipe saugomi tik laikinai ir neįrašomi į tikrą duomenų bazę.</span></div>
       <header className="mobile-header">
         <div className="brand"><LogoMark /><span className="brand-name">Žibėkim</span></div>
         <button type="button" className="avatar-button" aria-label="Nustatymai ir profilis" aria-current={activePage === "Nustatymai" ? "page" : undefined} onClick={() => open("Nustatymai")}>
