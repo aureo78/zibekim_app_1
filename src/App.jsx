@@ -55,7 +55,7 @@ function HomeView({ problems, ideas, setIdeas, open }) {
 
       <section className="editorial-section" id="weekly-updates" aria-labelledby="answered-title">
         <div className="section-head"><h2 id="answered-title" className="title-2">Mokykla atsakė</h2><button type="button" className="btn-link" onClick={() => open("Problemos")}>Žiūrėti viską<ChevronRight aria-hidden="true" /></button></div>
-        <ul className="card-list card-list--scroll">
+        {answered.length ? <ul className="card-list card-list--scroll">
           {answered.map((item) => (
             <li key={item.id}><button type="button" className="update-row" onClick={() => open(item.kind, item.id)}>
               <span className="update-top"><CategoryTile category={item.category} /><span className="update-kind">{item.kind === "Problemos" ? "Problema" : "Idėja"}</span><StatusBadge status={item.status} labels={item.labels} /></span>
@@ -63,7 +63,7 @@ function HomeView({ problems, ideas, setIdeas, open }) {
               <span className="update-from"><Avatar name={item.response.from} size="small" />{item.response.from} · {item.response.date}</span><StatusTrack stages={item.stages} status={item.status} compact />
             </button></li>
           ))}
-        </ul>
+        </ul> : <EmptyState title="Atsakymų dar nėra" text="Kai mokykla atsakys į problemą ar idėją, ją matysi čia." />}
       </section>
 
       <section className="editorial-section" aria-labelledby="voting-title">
@@ -94,7 +94,7 @@ function PollsView() {
     <div className="page-narrow">
       <PhotoBanner photo="photo-4" position="50% 45%" title="Apklausos" subtitle={`${polls.length} aktyvios · tavo nuomonė lemia sprendimus`} />
       <div className="stack">
-        {polls.map((poll) => {
+        {polls.length ? polls.map((poll) => {
           const total = poll.options.reduce((sum, option) => sum + option.votes, 0);
           const answered = poll.choice !== null;
           return (
@@ -115,10 +115,10 @@ function PollsView() {
                   );
                 })}
               </div>
-              {answered && <p className="poll-footer">Tavo balsas įskaitytas. <button type="button" className="btn-link" onClick={() => undo(poll.id)}>Keisti atsakymą</button></p>}
+              {answered && <p className="poll-footer">Demo balsas įskaitytas tik šiame prototipe. <button type="button" className="btn-link" onClick={() => undo(poll.id)}>Keisti atsakymą</button></p>}
             </section>
           );
-        })}
+        }) : <EmptyState title="Aktyvių apklausų nėra" text="Kai bus nauja apklausa, ją matysi čia." />}
       </div>
     </div>
   );

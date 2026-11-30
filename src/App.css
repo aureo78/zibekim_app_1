@@ -117,7 +117,7 @@ svg { flex-shrink: 0; }
 .avatar--anon { background: var(--fill-strong); color: var(--label-2); }
 .avatar--large { width: 56px; height: 56px; flex-basis: 56px; font-size: 1.25rem; }
 
-.demo-notice { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 32px; padding: 6px 16px; background: var(--accent-tint); border-bottom: 1px solid var(--line); color: var(--label-2); font-size: 0.75rem; line-height: 1.3; text-align: center; }
+.demo-notice { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 32px; padding: 6px 16px; background: var(--accent-tint); border-bottom: 1px solid var(--separator); color: var(--label-2); font-size: 0.75rem; line-height: 1.3; text-align: center; }
 .demo-notice strong { color: var(--accent); font-weight: 700; }
 .mobile-header { display: none; }
 

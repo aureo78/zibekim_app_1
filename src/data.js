@@ -225,10 +225,40 @@ export const initialIdeas = [
   },
 ];
 
-/** Static demo data only. These records will be replaced by Supabase queries in a later step. */
+/**
+ * Demo records are the temporary source for the named UI surfaces.
+ * Replace each entry with Supabase queries in the corresponding integration step:
+ * - forumTopics -> Forumai
+ * - initialProblems -> Problemos
+ * - initialIdeas -> Idėjos
+ * - initialPolls -> Apklausos
+ * - messageConversations/messagePeople -> Žinutės and naudotojų paieška
+ * - announcements -> Pagrindinis skelbimų sritis
+ */
 export const initialPolls = [
-  { id: "spaces", question: "Ką pirmiausia pagerinti bendrose erdvėse?", ends: "Baigiasi po 3 d.", options: [{ label: "Daugiau sėdimų vietų", votes: 126 }, { label: "Daugiau žalumos", votes: 93 }, { label: "Ramios zonos", votes: 81 }], choice: null },
-  { id: "event", question: "Koks turėtų būti žiemos vakaro formatas?", ends: "Baigiasi po 6 d.", options: [{ label: "Koncertas ir šokiai", votes: 74 }, { label: "Kino vakaras", votes: 58 }, { label: "Talentų šou", votes: 49 }, { label: "Stalo žaidimų turnyras", votes: 22 }], choice: null },
+  {
+    id: "spaces",
+    question: "Ką pirmiausia pagerinti bendrose erdvėse?",
+    ends: "Baigiasi po 3 d.",
+    options: [
+      { label: "Daugiau sėdimų vietų", votes: 126 },
+      { label: "Daugiau žalumos", votes: 93 },
+      { label: "Ramios zonos", votes: 81 },
+    ],
+    choice: null,
+  },
+  {
+    id: "event",
+    question: "Koks turėtų būti žiemos vakaro formatas?",
+    ends: "Baigiasi po 6 d.",
+    options: [
+      { label: "Koncertas ir šokiai", votes: 74 },
+      { label: "Kino vakaras", votes: 58 },
+      { label: "Talentų šou", votes: 49 },
+      { label: "Stalo žaidimų turnyras", votes: 22 },
+    ],
+    choice: null,
+  },
 ];
 
 export const forumTopics = [
