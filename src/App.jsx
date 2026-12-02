@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, BarChart3, Bookmark, CalendarDays, ChevronRight, Home, Lightbulb, MessageCircle, MessagesSquare, Plus, Send, Settings, ShieldQuestion } from "lucide-react";
+import { AlertTriangle, BarChart3, Bookmark, CalendarDays, ChevronRight, Home, Lightbulb, MessageCircle, MessagesSquare, Moon, Plus, Send, Settings, ShieldQuestion, Sun } from "lucide-react";
 import { announcements, currentUser, forumTopics, ideaStages, ideaStatusLabels, initialIdeas, initialPolls, initialProblems, messageConversations, messagePeople, problemStages, statusLabels } from "./data.js";
 import { IdeasView, ProblemsView } from "./Trackers.jsx";
 import { Avatar, BackButton, CategoryTile, EmptyState, Field, IconTile, PageHeader, Photo, PhotoBanner, SearchField, Segmented, Sheet, StatusBadge, StatusTrack, Switch, VoteButton, VoteGoal, initials, plural } from "./ui.jsx";
@@ -397,7 +397,7 @@ function useMediaQuery(query) {
 
 /* ───────────────────────── Settings ───────────────────────── */
 
-function SettingsView({ reducedMotion, setReducedMotion }) {
+function SettingsView({ reducedMotion, setReducedMotion, theme, setTheme }) {
   const [prefs, setPrefs] = useState({ messages: true, replies: true, status: true });
   const set = (key) => (value) => setPrefs((current) => ({ ...current, [key]: value }));
   return (
@@ -410,6 +410,13 @@ function SettingsView({ reducedMotion, setReducedMotion }) {
           <div><p className="title-3">{currentUser.name}</p><p className="muted">@{currentUser.username}</p><p className="muted">{currentUser.role.replace(", ", ",\u00a0")}</p></div>
         </div>
       </div>
+      <h2 className="group-title">Išvaizda</h2>
+      <div className="grouped">
+        <div className="theme-row"><div className="switch-text"><span>Tema</span><small>{theme === "dark" ? "Tamsi, pilkšvai juoda" : "Šviesi"}</small></div><div className="theme-options" role="group" aria-label="Pasirinkti temą">
+          <button type="button" className={`theme-option ${theme === "light" ? "is-active" : ""}`} aria-pressed={theme === "light"} onClick={() => setTheme("light")}><Sun aria-hidden="true" />Šviesi</button>
+          <button type="button" className={`theme-option ${theme === "dark" ? "is-active" : ""}`} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}><Moon aria-hidden="true" />Tamsi</button>
+        </div></div>
+      </div>
       <h2 className="group-title">Pranešimai</h2>
       <div className="grouped">
         <Switch label="Naujos žinutės" checked={prefs.messages} onChange={set("messages")} />
@@ -417,9 +424,7 @@ function SettingsView({ reducedMotion, setReducedMotion }) {
         <Switch label="Mano problemų ir idėjų eiga" detail="Kai pasikeičia būsena arba mokykla atsako." checked={prefs.status} onChange={set("status")} />
       </div>
       <h2 className="group-title">Prieinamumas</h2>
-      <div className="grouped">
-        <Switch label="Mažiau judesio" detail="Išjungia animacijas ir perėjimus." checked={reducedMotion} onChange={setReducedMotion} />
-      </div>
+      <div className="grouped"><Switch label="Mažiau judesio" detail="Išjungia animacijas ir perėjimus." checked={reducedMotion} onChange={setReducedMotion} /></div>
       <h2 className="group-title">Privatumas</h2>
       <div className="grouped grouped--text">
         <p><strong>Anonimiški pranešimai.</strong> Kiti mokiniai nemato tavo vardo. Moderatoriai jį mato, kad galėtų apsaugoti bendruomenę nuo piktnaudžiavimo.</p>
@@ -436,6 +441,7 @@ function App() {
   const [activePage, setActivePage] = useState("Pagrindinis");
   const [focusId, setFocusId] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(() => localStorage.getItem("zibekim-reduced-motion") === "1");
+  const [theme, setTheme] = useState(() => localStorage.getItem("zibekim-theme") || "light");
   const [problems, setProblems] = useState(initialProblems);
   const [ideas, setIdeas] = useState(initialIdeas);
 
@@ -443,6 +449,11 @@ function App() {
     document.documentElement.classList.toggle("user-reduced-motion", reducedMotion);
     localStorage.setItem("zibekim-reduced-motion", reducedMotion ? "1" : "0");
   }, [reducedMotion]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("zibekim-theme", theme);
+  }, [theme]);
 
   const open = (page, id = null) => {
     setActivePage(page);
@@ -457,7 +468,7 @@ function App() {
     Apklausos: <PollsView />,
     Forumai: <ForumsView onOpenMessages={() => open("Žinutės")} />,
     Žinutės: <MessagesView />,
-    Nustatymai: <SettingsView reducedMotion={reducedMotion} setReducedMotion={setReducedMotion} />,
+    Nustatymai: <SettingsView reducedMotion={reducedMotion} setReducedMotion={setReducedMotion} theme={theme} setTheme={setTheme} />,
   };
 
   return (
