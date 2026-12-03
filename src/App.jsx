@@ -43,7 +43,6 @@ function HomeView({ problems, ideas, setIdeas, open }) {
           <p className="editorial-description">Svarbiausi savaitės įvykiai, mokinių balsas ir tai, kas vyksta mūsų bendruomenėje.</p>
           <div className="editorial-actions">
             <button type="button" className="editorial-cta" onClick={() => document.getElementById("weekly-updates")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Peržiūrėti savaitę <ChevronRight aria-hidden="true" /></button>
-            <button type="button" className="new-today" onClick={() => document.getElementById("weekly-updates")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Nauja šiandien <strong>3</strong></button>
           </div>
         </div>
         <div className="editorial-collage" aria-label="Mokyklos bendruomenės nuotraukos">
@@ -474,7 +473,6 @@ function App() {
   return (
     <div className="app">
       <a className="skip-link" href="#main">Pereiti prie turinio</a>
-      <div className="demo-notice" role="status"><strong>Demo režimas</strong><span>Veiksmai šiame prototipe saugomi tik laikinai ir neįrašomi į tikrą duomenų bazę.</span></div>
       <header className="mobile-header">
         <div className="brand"><LogoMark /><span className="brand-name">Žibėkim</span></div>
         <button type="button" className="avatar-button" aria-label="Nustatymai ir profilis" aria-current={activePage === "Nustatymai" ? "page" : undefined} onClick={() => open("Nustatymai")}>
