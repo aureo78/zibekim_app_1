@@ -576,10 +576,9 @@ legend.field-label { margin-bottom: 6px; }
   .main { margin-left: 0; }
   .main--page { padding: 8px 16px calc(96px + env(safe-area-inset-bottom)); }
   .main--messages { height: calc(100vh - 60px); height: calc(100dvh - 60px); padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
-  /* A chat is a focused mobile surface: remove the global navigation and keep the composer in view. */
-  .app:has(.messages--thread) .sidebar { display: none; }
-  .app:has(.messages--thread) .main--messages { height: calc(100vh - 60px); height: calc(100dvh - 60px); padding-bottom: 0; }
-  .messages--thread .message-composer { position: sticky; bottom: 0; z-index: 2; background: var(--surface); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .app--chat-thread-open .sidebar { display: none; }
+  .app--chat-thread-open .main--messages { height: calc(100vh - 60px); height: calc(100dvh - 60px); padding-bottom: 0; }
+  .app--chat-thread-open .message-composer { position: sticky; bottom: 0; z-index: 2; background: var(--surface); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
 
   .page-header { align-items: center; margin-bottom: 14px; }
   .page-header .btn { min-height: 40px; padding: 0 14px; }

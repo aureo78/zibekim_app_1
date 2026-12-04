@@ -244,7 +244,7 @@ function ForumsView({ onOpenMessages }) {
 
 /* ───────────────────────── Messages ───────────────────────── */
 
-function MessagesView() {
+function MessagesView({ onThreadStateChange }) {
   const [conversations, setConversations] = useState(messageConversations);
   const [selectedId, setSelectedId] = useState(null);
   const [query, setQuery] = useState("");
@@ -268,6 +268,11 @@ function MessagesView() {
   const roomList = selected ? ["pagrindinis", ...(rooms[selected.id] || [])] : [];
   const roomKey = selected ? `${selected.id}/${activeRoom}` : "";
   const shown = !selected ? [] : activeRoom === "pagrindinis" ? selected.messages : roomMessages[roomKey] || [];
+
+  useEffect(() => {
+    onThreadStateChange?.(Boolean(selected));
+    return () => onThreadStateChange?.(false);
+  }, [onThreadStateChange, selected]);
 
   useEffect(() => { historyRef.current?.scrollTo({ top: historyRef.current.scrollHeight }); }, [shown.length, selected?.id, activeRoom]);
 
@@ -441,6 +446,7 @@ function App() {
   const [focusId, setFocusId] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(() => localStorage.getItem("zibekim-reduced-motion") === "1");
   const [theme, setTheme] = useState(() => localStorage.getItem("zibekim-theme") || "light");
+  const [chatThreadOpen, setChatThreadOpen] = useState(false);
   const [problems, setProblems] = useState(initialProblems);
   const [ideas, setIdeas] = useState(initialIdeas);
 
@@ -466,12 +472,12 @@ function App() {
     Idėjos: <IdeasView key={`i-${focusId}`} ideas={ideas} setIdeas={setIdeas} initialId={focusId} />,
     Apklausos: <PollsView />,
     Forumai: <ForumsView onOpenMessages={() => open("Žinutės")} />,
-    Žinutės: <MessagesView />,
+    Žinutės: <MessagesView onThreadStateChange={setChatThreadOpen} />,
     Nustatymai: <SettingsView reducedMotion={reducedMotion} setReducedMotion={setReducedMotion} theme={theme} setTheme={setTheme} />,
   };
 
   return (
-    <div className="app">
+    <div className={`app ${chatThreadOpen ? "app--chat-thread-open" : ""}`}>
       <a className="skip-link" href="#main">Pereiti prie turinio</a>
       <header className="mobile-header">
         <div className="brand"><LogoMark /><span className="brand-name">Žibėkim</span></div>
